@@ -1,17 +1,14 @@
-"""Compare E16.5 isoform usage profiles between individuals (Supplementary Figs. 4–6)."""
+"""Compare E16.5 isoform usage profiles between individuals (Fig. 2)."""
 import argparse
 import csv
-import gzip
-import io
 import sys
 from collections import defaultdict
 from zipfile import ZipFile
+from atlas_tables import rows
 
 
 def read_rows(bundle, member):
-    with bundle.open("Figures_S4-S6/" + member) as stream:
-        with gzip.open(stream, "rt") as table:
-            yield from csv.DictReader(table, delimiter="\t")
+    yield from rows(bundle, "Figures_S3-S5/" + member, "Figures_S4-S6/" + member)
 
 
 def summarize(archive):
@@ -36,5 +33,5 @@ def summarize(archive):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", help="Path to Supplementary_Data_v82.zip supplied with the manuscript")
+    parser.add_argument("archive", help="Manuscript source-data ZIP")
     summarize(parser.parse_args().archive)
